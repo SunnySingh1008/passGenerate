@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="password.css">
+</head>
+<body>
+
+  <div>
+    <h3>Password Generator</h3>
+</div>
+
+<div >
+ <input type="text" id="Password">
+ <button class="copy-btn" onclick="copyPassword()" id="bu" style="margin-top: 5px;" >
+                <svg width="30" height="30" viewBox="0 0 24 24" >
+                    <path d="M16 1H4C2.9 1 2 1.9 2 3v14h2V3h12V1z"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"/>
+
+                    <rect x="7" y="5" width="14" height="17"
+                          rx="2"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"/>
+                </svg>
+            </button>
+</div>
+
+<div>
+ <label for="" > <h3 class="length">Character Length---1</h3></label>
+<input type="range" min="8" max="19" id="value">
+  <div>
+    <input type="checkbox" id="check1">
+    <label for="check1">Include Lowercase letters</label>
+    <input type="checkbox" id="check2">
+    <label for="check2">Include Uppercase letters</label>
+    <input type="checkbox" id="check3">
+    <label for="check1">Include Numbers </label>
+    <input type="checkbox" id="check4">
+    <label for="check1">Include Symbols </label>
+  </div>
+  <button id="gen">GENERATE →</button>
+</div>
+</body>
+<script src="password.js"></script>
+</html>
