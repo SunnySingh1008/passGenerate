@@ -7,11 +7,12 @@ let check3=document.querySelector("#check3")
 let check4=document.querySelector("#check4")
 let button=document.querySelector("#gen")
 let copy=document.querySelector(".copy-btn")
-let range
+let range=Number(value.value)
+length.innerText=`Character Length---${range}`
 //-------------------------------------------------------------------------------------
 
 value.addEventListener("input",()=>{
-  range=value.value
+  range=Number(value.value)
   length.innerText=`Character Length---${range}`
 })
 //-------------------------------------------------------------------------------------
@@ -27,45 +28,43 @@ button.addEventListener("click",()=>{
   let  Character=""
   let Pass=""
   let count=0
-  let length=0
 if(check1.checked){
 Character+=small
-Pass+=small[Math.floor(Math.random()*26)]
+Pass+=small[Math.floor(Math.random()*small.length)]
 count++
-length+=Character.length
 }
 if(check2.checked){
 Character+=capital
-Pass+=capital[Math.floor(Math.random()*26)]
+Pass+=capital[Math.floor(Math.random()*capital.length)]
 count++
-length=Character.length
 }
 if(check3.checked){
 Character+=number
-Pass+=number[Math.floor(Math.random()*10)]
+Pass+=number[Math.floor(Math.random()*number.length)]
 count++
-length=Character.length
 }
 if(check4.checked){
 Character+=special
-Pass+=special[Math.floor(Math.random()*25)]
+Pass+=special[Math.floor(Math.random()*special.length)]
 count++
-length=Character.length
 }
 if(Character===""){
   alert("pls select atleast one field")
+  return
 }
 
 for(let i=0;i<range-count;i++){
-  Pass+=Character[Math.floor(Math.random()*length)]
+  Pass+=Character[Math.floor(Math.random()*Character.length)]
 }
 
+// shuffle so the guaranteed characters are not always at the start
+Pass=Pass.split("").sort(()=>Math.random()-0.5).join("")
+
 passs.value=Pass
+})
+
 copy.addEventListener("click",()=>{
-  navigator.clipboard.writeText(passs.value)
-  // alert(`copied:${passs.value}`)
+  if(passs.value){
+    navigator.clipboard.writeText(passs.value)
+  }
 })
-
-})
-
-//-------------------------------------------
